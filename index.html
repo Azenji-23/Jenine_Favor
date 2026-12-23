@@ -1026,6 +1026,9 @@
           text
         ].join('\n');
 
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+
         try {
           const response = await fetch(WISH_ENDPOINT, {
             method: 'POST',
@@ -1033,6 +1036,7 @@
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
+            signal: controller.signal,
             body: JSON.stringify({
               _subject: 'Someone Sent You a Christmas Wish! 🎄',
               _captcha: 'false',
@@ -1047,7 +1051,7 @@
           if (!succeeded) {
             const rawMsg = typeof data.message === 'string' ? data.message : '';
             if (rawMsg.toLowerCase().includes('activation')) {
-              throw new Error('Activation needed: please check janinereginarecarro@gmail.com and click the FormSubmit activation link once, then resend.');
+              throw new Error('Activation needed: please check janinereginarecarro@gmail.com and click the activation link once, then resend.');
             }
             throw new Error(rawMsg || 'Unable to send your wish right now. Please try again.');
           }
@@ -1061,8 +1065,13 @@
           setStatus('Your wish has been sent! Check your email! ♥', 'success');
           setTimeout(() => wishSavedNote.classList.remove('celebrate'), 600);
         } catch (err) {
-          setStatus(err && err.message ? err.message : 'Failed to send your wish. Please try again.', 'error');
+          if (err && err.name === 'AbortError') {
+            setStatus('The email service timed out. Please try again in a moment.', 'error');
+          } else {
+            setStatus(err && err.message ? err.message : 'Failed to send your wish. Please try again.', 'error');
+          }
         } finally {
+          clearTimeout(timeoutId);
           setSendingState(false);
         }
       });
