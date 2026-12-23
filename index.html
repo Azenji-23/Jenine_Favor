@@ -477,7 +477,7 @@
 
     .collage-grid {
       width: 100%;
-      max-width: 316px;
+      max-width: 340px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -485,7 +485,7 @@
     }
 
     .collage-slot {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 3;
       border-radius: 12px;
       background: linear-gradient(145deg, rgba(71, 44, 97, 0.08), rgba(71, 44, 97, 0.14));
       border: 1.5px dashed rgba(71, 44, 97, 0.34);
@@ -496,12 +496,18 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      transition: border-color 0.25s ease, transform 0.2s ease;
+      transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .collage-slot:hover {
       border-color: var(--bg-plum);
       transform: scale(1.02);
+    }
+
+    .collage-slot.has-image {
+      border: 1.5px solid rgba(71, 44, 97, 0.16);
+      box-shadow: 0 4px 12px rgba(71, 44, 97, 0.14);
+      cursor: default;
     }
 
     .collage-slot img {
@@ -510,6 +516,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 35%;
       display: none;
     }
 
@@ -841,49 +848,17 @@
         <h1 class="memories-title">Fond Memories</h1>
 
         <div class="collage-grid">
-          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
-            <img alt="Memory 1" />
-            <div class="placeholder-inner">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="M21 15l-5-5L5 21" />
-              </svg>
-            </div>
-            <input type="file" accept="image/*" class="hidden-file-input" />
+          <div class="collage-slot has-image">
+            <img src="./images/memory-1.png" alt="Photobooth memory together" />
           </div>
-          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
-            <img alt="Memory 2" />
-            <div class="placeholder-inner">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="M21 15l-5-5L5 21" />
-              </svg>
-            </div>
-            <input type="file" accept="image/*" class="hidden-file-input" />
+          <div class="collage-slot has-image">
+            <img src="./images/memory-2.jpg" alt="Coffee date mirror photo" />
           </div>
-          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
-            <img alt="Memory 3" />
-            <div class="placeholder-inner">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="M21 15l-5-5L5 21" />
-              </svg>
-            </div>
-            <input type="file" accept="image/*" class="hidden-file-input" />
+          <div class="collage-slot has-image">
+            <img src="./images/memory-3.jpg" alt="Cafe selfie together" />
           </div>
-          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
-            <img alt="Memory 4" />
-            <div class="placeholder-inner">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="M21 15l-5-5L5 21" />
-              </svg>
-            </div>
-            <input type="file" accept="image/*" class="hidden-file-input" />
+          <div class="collage-slot has-image">
+            <img src="./images/memory-4.jpg" alt="Close-up smiling photo together" />
           </div>
         </div>
 
