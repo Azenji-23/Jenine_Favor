@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="First Christmas Together — An interactive holiday greeting card for Julian 'Juju' from Jaja." />
+  <title>First Christmas Together — 12.25.2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23472c61'/%3E%3Cpath d='M32 50 C32 50 12 37 12 23 C12 16 18 11 24 11 C28 11 31 14 32 17 C33 14 36 11 40 11 C46 11 52 16 52 23 C52 37 32 50 32 50 Z' fill='%23F5E6D8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-plum: #472c61;
+      --cream: #F5E6D8;
+      --cream-soft: rgba(245, 230, 216, 0.55);
+      --cream-glow: rgba(245, 230, 216, 0.35);
+      --plum-muted: rgba(71, 44, 97, 0.16);
+      --plum-subtle: rgba(71, 44, 97, 0.45);
+      --burgundy: #7b1e2b;
+      --shadow-card: 0 22px 48px rgba(17, 7, 28, 0.42), 0 8px 18px rgba(17, 7, 28, 0.25);
+      --font-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+      --font-neutra: 'Neutra Text', 'Neutraface Text', 'Jost', 'Futura', 'Century Gothic', 'Avenir Next', sans-serif;
+      --font-courier: Courier, 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-plum);
+      color: var(--bg-plum);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 28px 18px;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ================= PAGE 1: ENVELOPE ================= */
+    .envelope-btn {
+      position: relative;
+      width: min(390px, 92vw);
+      height: 256px;
+      background-color: var(--cream);
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: 0 24px 52px rgba(15, 6, 26, 0.48), 0 8px 20px rgba(15, 6, 26, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: envelopeFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .envelope-btn:hover,
+    .envelope-btn:focus-visible {
+      animation: none;
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 32px 64px rgba(15, 6, 26, 0.56), 0 12px 24px rgba(15, 6, 26, 0.34);
+      outline: none;
+    }
+
+    .envelope-btn:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .envelope-svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .heart-seal {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-btn:hover .heart-seal {
+      transform: scale(1.06);
+    }
+
+    .heart-seal svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 8px rgba(71, 44, 97, 0.28));
+    }
+
+    .heart-seal-text {
+      position: relative;
+      z-index: 2;
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-align: center;
+      margin-top: -10px;
+      user-select: none;
+      padding: 0 10px;
+    }
+
+    /* ================= SHARED CARD (PAGES 2-7) ================= */
+    .card {
+      width: min(440px, 94vw);
+      background-color: var(--cream);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* ================= PAGE 2: COVER CARD ================= */
+    .photo-placeholder {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(71, 44, 97, 0.08), rgba(71, 44, 97, 0.14));
+      border: 1.5px dashed rgba(71, 44, 97, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--plum-subtle);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .photo-placeholder:hover {
+      border-color: var(--bg-plum);
+      background: rgba(71, 44, 97, 0.12);
+    }
+
+    .photo-placeholder img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-placeholder.has-image img {
+      display: block;
+    }
+
+    .photo-placeholder.has-image .placeholder-inner {
+      display: none;
+    }
+
+    .placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      padding: 10px;
+    }
+
+    .placeholder-label {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-style: italic;
+      color: rgba(71, 44, 97, 0.65);
+    }
+
+    .date-text {
+      margin: 20px 0 8px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--bg-plum);
+    }
+
+    .headline-p2 {
+      margin: 0 0 26px;
+      font-family: var(--font-neutra);
+      font-weight: 700;
+      font-size: clamp(24px, 5.5vw, 30px);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: var(--bg-plum);
+    }
+
+    .pill-btn {
+      background-color: var(--bg-plum);
+      color: var(--cream);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 30px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(71, 44, 97, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pill-btn:hover,
+    .pill-btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(71, 44, 97, 0.34);
+      outline: none;
+    }
+
+    .pill-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ================= PAGE 3: CALENDAR ================= */
+    .merry-caps {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bg-plum);
+    }
+
+    .month-title {
+      margin: 0 0 26px;
+      font-family: var(--font-neutra);
+      font-weight: 700;
+      font-size: clamp(34px, 7.5vw, 42px);
+      color: #111111;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .calendar-grid {
+      width: 100%;
+      max-width: 360px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      row-gap: 14px;
+      column-gap: 4px;
+      align-items: center;
+      justify-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cal-day-head {
+      font-family: var(--font-neutra);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(71, 44, 97, 0.72);
+      padding-bottom: 6px;
+    }
+
+    .cal-date {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-neutra);
+      font-weight: 600;
+      font-size: 16px;
+      color: #241930;
+      border-radius: 50%;
+      user-select: none;
+    }
+
+    .cal-date.next-month {
+      color: rgba(36, 25, 48, 0.45);
+    }
+
+    .cal-date-25 {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--burgundy);
+      color: var(--cream);
+      font-family: var(--font-neutra);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(123, 30, 43, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .cal-date-25:hover,
+    .cal-date-25:focus-visible {
+      transform: scale(1.12);
+      background-color: #912333;
+      box-shadow: 0 6px 18px rgba(123, 30, 43, 0.5);
+      outline: none;
+    }
+
+    /* ================= PAGE 4: SPECIALLY FOR YOU ================= */
+    .card-p4 {
+      min-height: 360px;
+      justify-content: space-between;
+      padding: 40px 30px 34px;
+    }
+
+    .header-p4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(30px, 6.8vw, 38px);
+      line-height: 1.2;
+      color: var(--bg-plum);
+    }
+
+    .gift-icons-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 6vw, 40px);
+      margin: 26px 0;
+      width: 100%;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      padding: 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+      transform: translateY(-5px) scale(1.08);
+      background-color: rgba(71, 44, 97, 0.08);
+      outline: none;
+    }
+
+    .icon-btn:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .tree-emoji {
+      font-size: 50px;
+      line-height: 1;
+      display: inline-block;
+      user-select: none;
+    }
+
+    .footer-p4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--bg-plum);
+    }
+
+    /* ================= PAGE 5: LETTER ================= */
+    .card-p5 {
+      width: min(500px, 94vw);
+      padding: 32px 30px;
+      text-align: left;
+      align-items: stretch;
+    }
+
+    .letter-scroll {
+      max-height: 68vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      color: var(--bg-plum);
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.72;
+    }
+
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(71, 44, 97, 0.25);
+      border-radius: 999px;
+    }
+
+    .letter-scroll p {
+      margin: 0 0 13px;
+    }
+
+    .letter-scroll p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-signoff {
+      margin-top: 16px;
+    }
+
+    /* ================= PAGE 6: FOND MEMORIES ================= */
+    .memories-title {
+      margin: 0 0 22px;
+      font-family: var(--font-neutra);
+      font-weight: 700;
+      font-size: clamp(24px, 5.5vw, 30px);
+      color: var(--bg-plum);
+    }
+
+    .collage-grid {
+      width: 100%;
+      max-width: 316px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .collage-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(71, 44, 97, 0.08), rgba(71, 44, 97, 0.14));
+      border: 1.5px dashed rgba(71, 44, 97, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .collage-slot:hover {
+      border-color: var(--bg-plum);
+      transform: scale(1.02);
+    }
+
+    .collage-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .collage-slot.has-image img {
+      display: block;
+    }
+
+    .collage-slot.has-image .placeholder-inner {
+      display: none;
+    }
+
+    .memories-caption {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--bg-plum);
+    }
+
+    /* ================= PAGE 7: MAKE A WISH ================= */
+    .wish-title {
+      margin: 0 0 18px;
+      font-family: var(--font-neutra);
+      font-weight: 700;
+      font-size: clamp(25px, 6vw, 31px);
+      color: var(--bg-plum);
+    }
+
+    .wish-instruction {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: #000000;
+    }
+
+    .wish-form {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .wish-textarea {
+      width: 210px;
+      min-width: 165px;
+      max-width: 100%;
+      height: 68px;
+      min-height: 44px;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: var(--font-courier);
+      font-size: 13px;
+      padding: 8px;
+      border: 1px solid #767676;
+      border-radius: 2px;
+      resize: both;
+    }
+
+    .wish-textarea::placeholder {
+      font-family: var(--font-courier);
+      color: #6b6b6b;
+    }
+
+    .send-wish-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #e5e5e5;
+      color: #111111;
+      border: 1px solid #8e8e8e;
+      border-radius: 3px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    .send-wish-btn:hover {
+      background-color: #dadada;
+    }
+
+    .send-wish-btn:active {
+      background-color: #cccccc;
+    }
+
+    .send-wish-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-heart {
+      color: #e64972;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .wish-saved-note {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: #000000;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .wish-saved-note.celebrate {
+      transform: scale(1.04);
+      font-weight: 700;
+    }
+
+    .wish-confirmation {
+      margin: 12px 0 0;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--bg-plum);
+      min-height: 18px;
+    }
+
+    .wish-confirmation.is-success {
+      color: #2f5d3a;
+      font-weight: 700;
+    }
+
+    .wish-confirmation.is-error {
+      color: #8b1e2b;
+      font-weight: 700;
+    }
+
+    /* ================= BACK BUTTON (PAGES 5, 6, 7) ================= */
+    .back-btn {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background-color: var(--cream);
+      color: var(--bg-plum);
+      border: 1.5px solid var(--cream);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(13, 5, 22, 0.38);
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .back-btn:hover,
+    .back-btn:focus-visible {
+      transform: translateY(-2px);
+      background-color: transparent;
+      color: var(--cream);
+      box-shadow: 0 12px 24px rgba(13, 5, 22, 0.48);
+      outline: none;
+    }
+
+    .back-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-live="polite">
+    <!-- PAGE 1: ENVELOPE -->
+    <section id="page-1" class="page active" aria-label="Envelope cover">
+      <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="Open me!">
+        <svg class="envelope-svg-lines" viewBox="0 0 390 256" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 0 L 195 142 L 390 0" fill="none" stroke="rgba(71, 44, 97, 0.22)" stroke-width="1.5" />
+          <path d="M 0 256 L 145 130" fill="none" stroke="rgba(71, 44, 97, 0.14)" stroke-width="1.3" />
+          <path d="M 390 256 L 245 130" fill="none" stroke="rgba(71, 44, 97, 0.14)" stroke-width="1.3" />
+        </svg>
+        <div class="heart-seal">
+          <svg viewBox="0 0 112 102" aria-hidden="true">
+            <path
+              d="M56 96 C56 96 8 66 8 32 C8 14 22 4 36 4 C46 4 53 10 56 17 C59 10 66 4 76 4 C90 4 104 14 104 32 C104 66 56 96 56 96 Z"
+              fill="#472c61"
+            />
+          </svg>
+          <span class="heart-seal-text">Open me!</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- PAGE 2: FIRST CHRISTMAS TOGETHER -->
+    <section id="page-2" class="page" aria-label="First Christmas Together">
+      <div class="card">
+        <div class="photo-placeholder" id="p2-photo-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
+          <img id="p2-photo-img" alt="Uploaded memory" />
+          <div class="placeholder-inner">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span class="placeholder-label">Photo placeholder</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" id="p2-photo-input" />
+        </div>
+
+        <p class="date-text">12.25.2026</p>
+        <h1 class="headline-p2">First Christmas Together</h1>
+        <button id="click-me-btn" class="pill-btn" type="button">Click me!</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: DECEMBER CALENDAR -->
+    <section id="page-3" class="page" aria-label="December calendar">
+      <div class="card">
+        <p class="merry-caps">MERRY CHRISTMAS</p>
+        <h1 class="month-title">December</h1>
+
+        <div class="calendar-grid" role="grid" aria-label="December 20 to January 2">
+          <div class="cal-day-head" role="columnheader">MON</div>
+          <div class="cal-day-head" role="columnheader">TUE</div>
+          <div class="cal-day-head" role="columnheader">WED</div>
+          <div class="cal-day-head" role="columnheader">THU</div>
+          <div class="cal-day-head" role="columnheader">FRI</div>
+          <div class="cal-day-head" role="columnheader">SAT</div>
+          <div class="cal-day-head" role="columnheader">SUN</div>
+
+          <div class="cal-date" role="gridcell">20</div>
+          <div class="cal-date" role="gridcell">21</div>
+          <div class="cal-date" role="gridcell">22</div>
+          <div class="cal-date" role="gridcell">23</div>
+          <div class="cal-date" role="gridcell">24</div>
+          <button id="date-25-btn" class="cal-date-25" type="button" role="gridcell" aria-label="December 25 — Open gifts">25</button>
+          <div class="cal-date" role="gridcell">26</div>
+
+          <div class="cal-date" role="gridcell">27</div>
+          <div class="cal-date" role="gridcell">28</div>
+          <div class="cal-date" role="gridcell">29</div>
+          <div class="cal-date" role="gridcell">30</div>
+          <div class="cal-date" role="gridcell">31</div>
+          <div class="cal-date next-month" role="gridcell">1</div>
+          <div class="cal-date next-month" role="gridcell">2</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SPECIALLY FOR YOU -->
+    <section id="page-4" class="page" aria-label="Specially for you">
+      <div class="card card-p4">
+        <h1 class="header-p4">Specially for you</h1>
+
+        <div class="gift-icons-row">
+          <!-- Left: Light purple envelope icon -> Page 5 -->
+          <button id="gift-letter-btn" class="icon-btn" type="button" aria-label="Open Christmas letter">
+            <svg width="58" height="44" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="60" height="40" rx="8" fill="#C8A8E9" stroke="#472c61" stroke-width="2" />
+              <path d="M5 7 L32 27 L59 7" stroke="#472c61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M6 40 L23 24" stroke="#472c61" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M58 40 L41 24" stroke="#472c61" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <!-- Middle: Standard Christmas tree emoji -> Page 6 -->
+          <button id="gift-memories-btn" class="icon-btn" type="button" aria-label="Open fond memories">
+            <span class="tree-emoji" role="img" aria-hidden="true">🎄</span>
+          </button>
+
+          <!-- Right: Yellow gift box with red ribbon bow -> Page 7 -->
+          <button id="gift-wish-btn" class="icon-btn" type="button" aria-label="Make a Christmas wish">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <!-- Bow loops -->
+              <path d="M32 20 C24 8 12 10 15 19 C17 24 27 23 32 21 Z" fill="#D93848" stroke="#9B1D2C" stroke-width="1.5" />
+              <path d="M32 20 C40 8 52 10 49 19 C47 24 37 23 32 21 Z" fill="#D93848" stroke="#9B1D2C" stroke-width="1.5" />
+              <!-- Box body -->
+              <rect x="12" y="27" width="40" height="29" rx="4" fill="#F7C948" stroke="#B78914" stroke-width="1.6" />
+              <!-- Box lid -->
+              <rect x="9" y="20" width="46" height="9" rx="3" fill="#FAD76B" stroke="#B78914" stroke-width="1.6" />
+              <!-- Vertical red ribbon -->
+              <rect x="28" y="20" width="8" height="36" fill="#D93848" />
+              <!-- Center bow knot -->
+              <circle cx="32" cy="20" r="4" fill="#E94B5A" stroke="#9B1D2C" stroke-width="1.4" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="footer-p4">Gifts for u</p>
+      </div>
+    </section>
+
+    <!-- PAGE 5: LETTER -->
+    <section id="page-5" class="page" aria-label="Christmas letter">
+      <div class="card card-p5">
+        <div class="letter-scroll">
+          <p>Dear Julian 'Juju',</p>
+          <p>
+            Before I start, Merry Christmas and Happy Holidays to you!<br />
+            Well I sent this to you on Eve but its basically Christmas anyways:D<br />
+            This is the first Christmas that we are blessed to celebrate 'together'. Honestly, I still can't believe that I was going to celebrate one with you at all- and I can't be more grateful for it. You have made my Christmas month a month worth living. I had so much fun finding ways to spend time with you despite our distance and now, even if we cant physically celebrate Christmas together (yet) nor stand under a mistletoe that we decorated while listening to holiday music- I still feel that I am celebrating it with you in my heart.
+          </p>
+          <p>
+            Looking back on this year, I am so grateful our paths crossed even if we parted ways. Thank you for making the few months leading up to this year somewhat unforgettable for just being with you. I love how easy everything feels with you. How we laugh over the dumbest things, well if I'm being honest- YOU laugh over the dumbest things and I laugh at your silliness. To be able to talk to you about anything for hours whether its useless internet medias or deep talks about life itself. You really have a way of making my daily life feel brighter.
+          </p>
+          <p>
+            As you know, I stand on being independent and wanting to feel happiness on my own, but with you being here there's like added sprinkles on the cupcake that I call "Life".
+          </p>
+          <p>
+            I know were still getting to know each other and still figuring out how to live and connect in a deeper level, but honestly, I'm so excited for that. Cheers to the very first Christmas.
+          </p>
+          <p>
+            Here's to more memories to come.<br />
+            Thank you for being my favorite person and for letting me call you mine. I hope today brings you as much happiness as you’ve brought me this year.<br />
+            Here's to our first Christmas together- and to many more?
+          </p>
+          <p class="letter-signoff">
+            Your ticking time bomb of a girl,<br />
+            Jaja
+          </p>
+        </div>
+      </div>
+      <button class="back-btn" type="button" data-back="page-4" aria-label="Go back to previous page">← Back</button>
+    </section>
+
+    <!-- PAGE 6: FOND MEMORIES -->
+    <section id="page-6" class="page" aria-label="Fond Memories">
+      <div class="card">
+        <h1 class="memories-title">Fond Memories</h1>
+
+        <div class="collage-grid">
+          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
+            <img alt="Memory 1" />
+            <div class="placeholder-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <input type="file" accept="image/*" class="hidden-file-input" />
+          </div>
+          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
+            <img alt="Memory 2" />
+            <div class="placeholder-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <input type="file" accept="image/*" class="hidden-file-input" />
+          </div>
+          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
+            <img alt="Memory 3" />
+            <div class="placeholder-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <input type="file" accept="image/*" class="hidden-file-input" />
+          </div>
+          <div class="collage-slot" role="button" tabindex="0" title="Click to add a photo (optional)">
+            <img alt="Memory 4" />
+            <div class="placeholder-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <input type="file" accept="image/*" class="hidden-file-input" />
+          </div>
+        </div>
+
+        <p class="memories-caption">Some of our fond memories so far!</p>
+      </div>
+      <button class="back-btn" type="button" data-back="page-4" aria-label="Go back to previous page">← Back</button>
+    </section>
+
+    <!-- PAGE 7: MAKE A CHRISTMAS WISH -->
+    <section id="page-7" class="page" aria-label="Make a Christmas Wish">
+      <div class="card">
+        <h1 class="wish-title">Make a Christmas Wish</h1>
+        <p class="wish-instruction">Type your wish below!</p>
+
+        <form id="wish-form" class="wish-form" novalidate>
+          <textarea id="wish-input" class="wish-textarea" placeholder="I wish.." aria-label="Type your Christmas wish"></textarea>
+          <button id="send-wish-btn" class="send-wish-btn" type="submit">
+            Send Wish <span class="btn-heart" aria-hidden="true">♥</span>
+          </button>
+        </form>
+
+        <p id="wish-saved-note" class="wish-saved-note">Your wish is saved to my heart!</p>
+        <p id="wish-confirmation" class="wish-confirmation" aria-live="polite"></p>
+      </div>
+      <button class="back-btn" type="button" data-back="page-4" aria-label="Go back to previous page">← Back</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const pages = document.querySelectorAll('.page');
+      const historyStack = ['page-1'];
+      let currentPageId = 'page-1';
+
+      function showPage(pageId, options) {
+        const pushHistory = !options || options.pushHistory !== false;
+        if (pushHistory && pageId !== currentPageId) {
+          historyStack.push(pageId);
+        }
+        currentPageId = pageId;
+        pages.forEach((p) => {
+          p.classList.toggle('active', p.id === pageId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goBack(fallbackPageId) {
+        if (historyStack.length > 1) {
+          historyStack.pop();
+          const prevPageId = historyStack[historyStack.length - 1];
+          showPage(prevPageId, { pushHistory: false });
+        } else {
+          showPage(fallbackPageId || 'page-4', { pushHistory: false });
+        }
+      }
+
+      document.getElementById('open-envelope-btn').addEventListener('click', () => showPage('page-2'));
+      document.getElementById('click-me-btn').addEventListener('click', () => showPage('page-3'));
+      document.getElementById('date-25-btn').addEventListener('click', () => showPage('page-4'));
+      document.getElementById('gift-letter-btn').addEventListener('click', () => showPage('page-5'));
+      document.getElementById('gift-memories-btn').addEventListener('click', () => showPage('page-6'));
+      document.getElementById('gift-wish-btn').addEventListener('click', () => showPage('page-7'));
+
+      document.querySelectorAll('[data-back]').forEach((btn) => {
+        btn.addEventListener('click', () => goBack(btn.getAttribute('data-back')));
+      });
+
+      // Optional interactive photo upload for placeholders (Page 2 & Page 6)
+      function setupPhotoSlot(slot) {
+        const input = slot.querySelector('input[type="file"]');
+        const img = slot.querySelector('img');
+        if (!input || !img) return;
+
+        slot.addEventListener('click', () => input.click());
+        slot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            input.click();
+          }
+        });
+
+        input.addEventListener('change', () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            img.src = ev.target.result;
+            slot.classList.add('has-image');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      setupPhotoSlot(document.getElementById('p2-photo-slot'));
+      document.querySelectorAll('.collage-slot').forEach(setupPhotoSlot);
+
+      // Page 7 wish form — free FormSubmit email automation (no secrets in frontend)
+      const WISH_ENDPOINT = 'https://formsubmit.co/ajax/janinereginarecarro@gmail.com';
+      const wishForm = document.getElementById('wish-form');
+      const wishInput = document.getElementById('wish-input');
+      const sendWishBtn = document.getElementById('send-wish-btn');
+      const wishSavedNote = document.getElementById('wish-saved-note');
+      const wishConfirmation = document.getElementById('wish-confirmation');
+      let isSending = false;
+
+      function setStatus(message, type) {
+        wishConfirmation.textContent = message;
+        wishConfirmation.classList.remove('is-success', 'is-error');
+        if (type === 'success') wishConfirmation.classList.add('is-success');
+        if (type === 'error') wishConfirmation.classList.add('is-error');
+      }
+
+      function setSendingState(sending) {
+        isSending = sending;
+        sendWishBtn.disabled = sending;
+        if (sending) {
+          sendWishBtn.textContent = 'Sending...';
+        } else {
+          sendWishBtn.innerHTML = 'Send Wish <span class="btn-heart" aria-hidden="true">♥</span>';
+        }
+      }
+
+      wishForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSending) return;
+
+        const text = wishInput.value.trim();
+        if (!text) {
+          setStatus('Please type a Christmas wish before sending.', 'error');
+          wishInput.focus();
+          return;
+        }
+
+        setSendingState(true);
+        setStatus('', '');
+
+        const emailBody = [
+          'You received a new Christmas wish!',
+          'Here is the wish someone sent you:',
+          text
+        ].join('\n');
+
+        try {
+          const response = await fetch(WISH_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: 'Someone Sent You a Christmas Wish! 🎄',
+              _captcha: 'false',
+              _template: 'box',
+              message: emailBody
+            })
+          });
+
+          const data = await response.json().catch(() => ({}));
+          const succeeded = response.ok && (data.success === true || data.success === 'true');
+
+          if (!succeeded) {
+            const rawMsg = typeof data.message === 'string' ? data.message : '';
+            if (rawMsg.toLowerCase().includes('activation')) {
+              throw new Error('Activation needed: please check janinereginarecarro@gmail.com and click the FormSubmit activation link once, then resend.');
+            }
+            throw new Error(rawMsg || 'Unable to send your wish right now. Please try again.');
+          }
+
+          try {
+            localStorage.setItem('christmas_wish_2026', text);
+          } catch (_) {}
+
+          wishInput.value = '';
+          wishSavedNote.classList.add('celebrate');
+          setStatus('Your wish has been sent! Check your email! ♥', 'success');
+          setTimeout(() => wishSavedNote.classList.remove('celebrate'), 600);
+        } catch (err) {
+          setStatus(err && err.message ? err.message : 'Failed to send your wish. Please try again.', 'error');
+        } finally {
+          setSendingState(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
