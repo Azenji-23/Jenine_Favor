@@ -1044,7 +1044,7 @@
 
           wishInput.value = '';
           wishSavedNote.classList.add('celebrate');
-          setStatus('Your wish has been sent! Check your email! ♥', 'success');
+          setStatus('Your wish has been sent! ♥', 'success');
           setTimeout(() => wishSavedNote.classList.remove('celebrate'), 600);
         } catch (err) {
           if (err && err.name === 'AbortError') {
